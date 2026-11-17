@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0 — data update 2026-11-17 (no code change)
+
+- Brand list grows 15 → 17: YouTube added (Check Point Q3 2026
+  Brand Phishing Ranking, 16 Oct 2026 — rose five places to 6th most
+  impersonated) and Claude added (same report — attackers impersonate
+  Claude with fake billing alerts; domains: anthropic.com). Microsoft
+  is 33% of tracked impersonation attempts in Q3 2026 (up from 23%
+  in Q2); Apple and Google 8% each, LinkedIn 6%, Amazon 4%.
+- Tests re-run 2026-11-17: 42/42 green. No version bump.
+
 ## 0.1.0 — 2026-11-12
 
 First release. One saved email in, one plain-English verdict out.
