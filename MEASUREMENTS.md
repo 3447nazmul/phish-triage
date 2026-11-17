@@ -1,4 +1,8 @@
-# phish-triage — measurements (v0.1.0, 2026-11-12)
+# phish-triage — measurements (v0.1.0, 2026-11-12; re-verified 2026-11-17)
+
+Re-verified 2026-11-17: 42 tests, 42 passed, 0 failed. Brand list
+grew 15 → 17 (YouTube, Claude — Check Point Q3 2026 ranking, 16 Oct
+2026). No code change.
 
 ## Test runs
 
