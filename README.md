@@ -106,7 +106,7 @@ The lane is not empty, and this README does not claim it is.
 
 The difference: deterministic stdlib checks, offline by design,
 no API key, one saved email, one plain-English verdict, tested
-(42 tests, fixtures with expected verdicts). The script contains
+(44 tests, fixtures with expected verdicts). The script contains
 no network code at all, and a test asserts that.
 
 ## Honest limits
@@ -126,7 +126,7 @@ no network code at all, and a test asserts that.
 ## Files
 
 - `scripts/phish_triage.py` — the triage engine (stdlib only)
-- `tests/test_phish_triage.py` — 42 tests
+- `tests/test_phish_triage.py` — 44 tests
 - `config/known-brands.json` — brands, allowlist, shorteners, TLDs
 - `config/fixtures.json` — expected verdicts for the samples
 - `samples/` — three fabricated .eml samples (PHISHING / SUSPICIOUS / SAFE)
