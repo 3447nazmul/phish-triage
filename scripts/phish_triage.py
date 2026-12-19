@@ -43,6 +43,7 @@ SUSPICIOUS_MIN = 3
 DANGEROUS_EXTENSIONS = {
     "exe", "scr", "bat", "cmd", "js", "jse", "vbs", "vbe", "ps1",
     "msi", "iso", "img", "dmg", "com", "pif", "hta", "jar", "apk",
+    "vhd", "vhdx",
 }
 ARCHIVE_EXTENSIONS = {"zip", "rar", "7z", "tar", "gz"}
 
@@ -432,6 +433,25 @@ def triage(record, config):
             add("archive_attachment", WEIGHT_WEAK,
                 f"attachment {name} is an archive; open it only if "
                 f"you were expecting it")
+
+    # --- QR-code lure --------------------------------------------------
+    # December 2026 holiday campaigns hid the destination inside a QR
+    # code in a PDF attachment, so no URL ever appeared in the mail for
+    # a filter (or this script) to check. The script never decodes a
+    # QR code; it flags the pattern and says what it could not check.
+    if "qr code" in body or "scan the code" in body or "scan to" in body:
+        has_pdf = any(a["filename"].lower().endswith(".pdf")
+                      for a in record["attachments"])
+        add("qr_code_lure", WEIGHT_MEDIUM,
+            "mail asks you to scan a QR code"
+            + (" in a PDF attachment" if has_pdf else "")
+            + "; the destination is hidden inside the image and "
+              "cannot be checked from this copy — do not scan it "
+              "with a personal phone")
+        could_not_check.append(
+            "QR code destination: this script does not decode QR "
+            "codes, so where the code leads is unverified"
+        )
 
     # --- Language -----------------------------------------------------
     has_link = bool(links)
