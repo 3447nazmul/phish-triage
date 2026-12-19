@@ -42,6 +42,29 @@ def triage_record(record, config=None):
     return pt.triage(record, cfg)
 
 
+class TestQrLure(unittest.TestCase):
+    def test_qr_code_lure_flagged(self):
+        record = make_record(
+            body="Scan the QR code in the attached invitation to RSVP.")
+        record["attachments"] = [
+            {"filename": "invitation.pdf",
+             "content_type": "application/pdf"}]
+        result = triage_record(record)
+        checks = {s["check"]: s["weight"] for s in result["signals"]}
+        self.assertEqual(checks.get("qr_code_lure"), 2)
+        self.assertTrue(any("QR code destination" in c
+                            for c in result["could_not_check"]))
+
+    def test_vhdx_attachment_is_dangerous(self):
+        record = make_record(body="Open the greeting card.")
+        record["attachments"] = [
+            {"filename": "Season_Greetings-Card.vhdx",
+             "content_type": "application/octet-stream"}]
+        result = triage_record(record)
+        checks = {s["check"]: s["weight"] for s in result["signals"]}
+        self.assertEqual(checks.get("dangerous_attachment"), 3)
+
+
 class TestVerdictThresholds(unittest.TestCase):
     def test_empty_mail_is_safe(self):
         result = triage_record(make_record())
