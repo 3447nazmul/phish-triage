@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.0 — weekly update 2026-12-19
+
+- QR-code lure check: mail asking you to scan a QR code (the December
+  2026 holiday-campaign pattern, destination hidden in a PDF image)
+  now scores as a medium signal, with the QR destination listed as
+  not checked — the script never decodes a QR code.
+- `.vhd` / `.vhdx` attachments are now dangerous-type (the greeting
+  card campaign delivered a VHDX that installed remote-access
+  software).
+- Tests: 44/44 green (2 new). No version bump.
+
 ## 0.1.0 — data update 2026-11-17 (no code change)
 
 - Brand list grows 15 → 17: YouTube added (Check Point Q3 2026
